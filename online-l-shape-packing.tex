@@ -1,0 +1,370 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,graphicx,caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{microtype}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\captionsetup{hypcap=false,font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\Alg}{\mathcal A}
+\newcommand{\Inst}{\mathcal I}
+\title{One bin per arrival is optimal for deterministic\\
+online packing of L-shapes}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every positive integer \(n\) and every deterministic online algorithm,
+there is a sequence of \(n\) L-shapes that fits in a single unit square
+by translation but requires the algorithm to use \(n\) squares.
+The vertical dimensions force a spatial order. Each placement determines
+which half of an interval of horizontal scales remains available.
+The final interval supplies a common slot width for an offline packing.
+Exactly \(2^{n-1}\) fixed one-bin inputs are necessary and sufficient
+to witness the lower bound for all deterministic algorithms.
+On the constructed family the optimal worst-case expected bin count
+for randomized algorithms is \((n+1)/2\).
+\end{abstract}
+
+\section{Introduction}\label{sec:s0}
+
+\leavevmode\phantomsection\label{def:d1}For \(0<w_x\le\ell_x\le1\) and \(0<w_y\le\ell_y\le1\), an L-shape is
+\[
+ L=([0,\ell_x]\times[0,w_y])\ \cup\ ([0,w_x]\times[0,\ell_y]).
+\]
+A bin is a copy of \([0,1]^2\). \phantomsection\label{def:d2}A translation puts the common lower left
+corner, or \emph{anchor}, at \((x,y)\). Write
+\(d_x=1-\ell_x\) and \(d_y=1-\ell_y\) for the slacks.
+Containment is equivalent to \(0\le x\le d_x\) and \(0\le y\le d_y\).
+Shapes in a bin have disjoint interiors. \phantomsection\label{def:d3}On each arrival an online
+algorithm \(\Alg\) irrevocably chooses a bin and an anchor.
+For an input sequence \(\Inst\), write \(\Alg(\Inst)\) for the number of bins
+it occupies and \(\OPT(\Inst)\) for the offline minimum under the same
+translation rule.
+
+Gerlach, Hennies and Kleist~\cite[Theorem~2 and Corollary~11]{GHK}
+\leavevmode\phantomsection\label{def:d4}give a lower bound of order \(n/\log n\) even for \(\OPT=1\).
+Their question in \cite[Section~9]{GHK} is whether one can
+\lq\lq beat the trivial algorithm for L-BinPack\rq\rq, which opens a bin for every item. Their sorting construction
+uses geometric vertical scales and a fixed horizontal slot width.
+Here the horizontal width and slack vary with a nested interval of indices. The vertical widths force the order in which any two items could share a bin. We then choose horizontal dimensions that prevent every later item from taking its required place. A single horizontal scale survives for all the offline placements.
+
+\begin{theorem}\label{thm:main}
+For every deterministic online algorithm \(\Alg\) and every integer
+\(n\ge1\), even if \(\Alg\) knows \(n\), there is a sequence \(\Inst\) of
+\(n\) L-shapes with rational dimensions such that
+\(\OPT(\Inst)=1\) and \(\Alg(\Inst)=n\).
+Both spans of each shape are at least \(3/4\) and both widths are
+at most \(1/4\).
+\end{theorem}
+
+\begin{lemma}\label{lem:order}
+\leavevmode\phantomsection\label{def:d5}Suppose two contained shapes \(i,j\) satisfy
+\(\ell_{x,i}+\ell_{x,j}>1\) and \(\ell_{y,i}+\ell_{y,j}>1\).
+With labels chosen so that \(x_i\le x_j\), their interiors are
+disjoint if and only if
+\begin{equation}\label{eq:sep}
+ x_i+w_{x,i}\le x_j\qquad\text{and}\qquad y_i+w_{y,i}\le y_j .
+\end{equation}
+Moreover, any two shapes that fit together, of arbitrary spans,
+admit a packing with one anchor at the origin and the other at its
+maximum \((d_x,d_y)\).
+\end{lemma}
+\begin{proof}
+Under the two strict inequalities the bounding boxes overlap in both
+open projections. In particular the vertical rectangles overlap in
+their open \(y\)-projections, so disjointness forces
+\(x_i+w_{x,i}\le x_j\). The horizontal rectangle of \(i\) and the vertical
+rectangle of \(j\) overlap in their open \(x\)-projections because
+\(x_i\le x_j<x_i+\ell_{x,i}\) and \(w_{x,j}>0\). Since
+\(y_j+\ell_{y,j}>y_i\), the horizontal rectangle must end at or below
+\(y_j\). This gives the second inequality. Conversely, the vertical
+rectangle of \(i\) lies to the left of all of \(j\) and its horizontal
+rectangle lies below all of \(j\), allowing boundary contact.
+
+Moving \(i\) to the origin and \(j\) to its maximum anchor preserves
+\eqref{eq:sep}. If either span sum is at most one, either assignment
+to these opposite corners separates the bounding boxes in that
+coordinate.
+\end{proof}
+
+\section{A nested interval of scales}\label{sec:s3151}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\leavevmode\phantomsection\label{def:d6}Fix \(n\) and \(\Alg\). Put \(N=2^n-1\) and define
+\[
+ q_s=\frac{(2n)^{s-N}}{4},\qquad v_s=2^{-s-1}
+ \qquad (s=1,\ldots,N).
+\]
+The \(q_s\) increase by a factor \(2n\) at each step, while the
+\(v_s\) halve. \phantomsection\label{def:d7}Start with the integer interval \([a,b]=[1,N]\).
+For its midpoint \(t=(a+b)/2\) present the shape with
+\begin{equation}\label{eq:item}
+ w_x=q_a/n,\qquad d_x=q_b,\qquad w_y=d_y=v_t .
+\end{equation}
+All four parameters in \eqref{eq:item} are positive rationals at most
+\(1/4\). Thus both spans are at least \(3/4\) and each width is
+strictly smaller than the corresponding span.
+
+If another item is due, observe the horizontal anchor \(x\) just chosen
+and replace the interval according to
+\[
+ [a,b]\ \longleftarrow\
+ \begin{cases}
+ {[a,t-1]} & \text{if }x\ge q_t,\\
+ {[t+1,b]} & \text{if }x<q_t.
+ \end{cases}
+\]
+\leavevmode\phantomsection\label{def:d8}With \(h\) arrivals remaining, including the present one, the interval
+has \(2^h-1\) indices. Indeed, either update leaves \(2^{h-1}-1\).
+All midpoints are therefore integral and distinct, and the last interval
+is a singleton.
+
+\medskip\noindent\textbf{Online exclusion.}
+In any one bin, shapes occur from left to right in strictly decreasing
+order of midpoint. In fact, Lemma~\ref{lem:order} implies that a shape
+with midpoint \(t_i\) to the left of one with midpoint \(t_j\) satisfies
+\(v_{t_i}\le y_i+v_{t_i}\le y_j\le v_{t_j}\), hence \(t_i>t_j\).
+
+Fix any arrival with midpoint \(t\) and horizontal coordinate \(x\).
+\leavevmode\phantomsection\label{def:d9}Consider any later arrival with interval \([a',b']\), midpoint \(t'\)
+and horizontal coordinate \(x'\). If the two share a bin, there are two
+possibilities.
+\begin{itemize}
+\item If \(x\ge q_t\), then \(t'\le b'<t\). The later shape must be
+to the right, but \(x'\le q_{b'}<q_t\le x\).
+\item If \(x<q_t\), then \(t'\ge a'>t\). The later shape must be
+to the left, so \eqref{eq:sep} gives
+\(x\ge x'+q_{a'}/n\ge q_{t+1}/n=2q_t>x\).
+\end{itemize}
+Both cases are impossible. Thus each arrival needs a fresh bin.
+
+\medskip\noindent\textbf{Offline packing.}
+\leavevmode\phantomsection\label{def:d10}Let \(z\) be the index in the final singleton. Every interval contains
+\(z\), so the common slot width \(\delta=q_z/n\) satisfies
+\[
+ w_x\le\delta\qquad\text{and}\qquad n\delta\le d_x
+\]
+for every shape. \phantomsection\label{def:d11}Sort by decreasing midpoint and assign the shape of
+rank \(k\), starting at zero, the anchor
+\[
+ (x,y)=(k\delta,v_t).
+\]
+It is contained since \(k\delta<n\delta\le d_x\) and \(v_t=d_y\).
+For any earlier and later ranks the horizontal separation is at least
+\(\delta\), and the later vertical coordinate is at least twice the
+earlier one. As \(w_y=v_t\), both inequalities of \eqref{eq:sep} hold.
+This packs the nonempty sequence in one bin.
+
+For fixed \(\Alg\) and \(n\) the rule determines a single sequence by
+simulation. On that sequence the algorithm repeats the same choices
+by determinism.
+\end{proof}
+
+\section{Competitive ratio}\label{sec:s6041}
+
+\leavevmode\phantomsection\label{def:d12}A bound \(\Alg(\Inst)\le r(n)\OPT(\Inst)+B\), with \(B\) independent of
+the input, implies \(r(n)\ge n-B\) by Theorem~\ref{thm:main}.
+Consequently \(r(n)/n\) cannot tend to zero. For the absolute ratio
+the upper bound \(n\) follows by packing each item in its own bin,
+so the optimal deterministic worst-case ratio is exactly \(n\).
+The construction uses rational dimensions of unrestricted precision.
+
+\paragraph{Comparison with the slot construction.} \phantomsection\label{def:d18}For the family in \cite[Section~3.2]{GHK} with \(K\) slots,
+the horizontal spans in Lemma~9 sum to
+\(2(1/2+1/(2K))=1+1/K>1\). In Lemma~10 the indices decrease from
+left to right, so numbering the slots by \(K-\lfloor 2Kx\rfloor\)
+gives the increasing arrays of Section~3.1. The range
+\(0\le x\le (K-1)/(2K)\) and separation \(1/(2K)\) give distinct
+slots in \(\{1,\ldots,K\}\). Both observations preserve the bound.
+
+\section{Counting fixed inputs}\label{sec:s6941}
+
+\leavevmode\phantomsection\label{def:d13}Let \(\mathcal F_n\) consist of the paths obtained by choosing either
+half at every nonfinal step of \eqref{eq:item}, independently of the
+placements. All \(2^{n-1}\) inputs are distinct, since at the first
+different choice the next vertical widths differ. The offline packing
+in Theorem~\ref{thm:main} applies to every path.
+
+\begin{theorem}\label{thm:fixed}
+For \(n\ge 1\), let the horizon \(n\) be known. \phantomsection\label{def:d14}For each \(k=0,\ldots,n-1\), every deterministic algorithm uses at
+least \(k+1\) bins on at least
+\[
+ \sum_{m=k}^{n-1}\binom{n-1}{m}
+\]
+inputs of \(\mathcal F_n\). One algorithm attains equality for all
+\(k\) simultaneously. On this family the minimum, over randomized
+online algorithms, of the maximum expected bin count on a fixed input
+is \((n+1)/2\).
+\end{theorem}
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:d15}After a nonfinal placement at \(x\), mark the step if the next half is
+\([a,t-1]\) and \(x\ge q_t\), or if it is \([t+1,b]\) and \(x<q_t\).
+By the exclusion argument of Theorem~\ref{thm:main}, this bin cannot
+receive any later item. The marked placements and the last item
+therefore occupy distinct bins.
+
+For a deterministic algorithm each string of \(n-1\) marks and
+nonmarks determines exactly one path. Given its prefix, the next
+placement is fixed, and exactly one of the two continuations produces
+a mark. The strings with exactly \(m\) marks thus account for
+\(\binom{n-1}{m}\) inputs. This proves the tail bound. For a uniform
+path, each step before the last is marked with probability \(1/2\), so
+the mean bin count is at least \(1+(n-1)/2\). Fixing the random choices
+of a randomized algorithm and then averaging preserves the bound,
+since the uniform input is independent of those choices. Some fixed
+input therefore has expected cost at least \((n+1)/2\).
+
+For sharpness, consider an algorithm that at each nonfinal step
+predicts whether the next interval is the lower half \([a,t-1]\) or
+the upper half \([t+1,b]\). The next vertical width reveals the answer
+by increasing or decreasing, respectively. Start a fresh bin for the
+first item and for the item following each wrong prediction. \phantomsection\label{def:d16}In the current bin let \(c,e\) count the previous predictions of the lower and upper halves,
+respectively. Use \(y=v_t\) and set
+\[
+ x=
+ \begin{cases}
+ c q_a/n & \text{for the lower half or the last item},\\
+ (n-1-e)q_b/n & \text{for the upper half}.
+ \end{cases}
+\]
+The first choice is below \(q_t\). At a nonfinal step \(e\le n-2\)
+and \(b\ge t+1\), so the second choice is at least \(q_b/n\ge 2q_t\).
+Thus precisely the wrong predictions are marked.
+
+To see feasibility, \(c+e\le n-1\) and \(q_a\le q_b\) give
+\[
+ c q_a/n\le x,\qquad x+w_x\le (n-e)q_b/n .
+\]
+In particular \(0\le x\le q_b=d_x\). Every earlier prediction in
+the same bin is correct. If item \(i\) predicted the lower half,
+its midpoint is larger and \(x_i+w_{x,i}\le c q_a/n\), since its
+lower endpoint is at most \(a\) and at most \(c-1\) lower predictions
+precede it in this bin. If it predicted the upper half, its midpoint
+is smaller and \(x_i\ge(n-e)q_b/n\), since its upper endpoint is at
+least \(b\) and at most \(e-1\) upper predictions precede it in this
+bin. The vertical starts in decreasing midpoint order at least
+double, so Lemma~\ref{lem:order} gives disjointness.
+
+This strategy uses exactly one bin plus the number of marks. Always
+predicting the lower half attains every deterministic tail bound.
+Independent fair predictions give expected cost \(1+(n-1)/2\) on
+each fixed path. The strategies may open a new bin for every remaining
+item from the first deviation from the family.
+\end{proof}
+
+In particular, even with randomization no expected guarantee of the
+form \(r(n)\OPT+B\) with \(r(n)=o(n)\) holds on all fixed inputs.
+The matching upper bound in Theorem~\ref{thm:fixed} concerns only
+\(\mathcal F_n\).
+
+\section{Minimum size of a family forcing the full cost}\label{sec:s10767}
+
+\begin{theorem}
+For each \(n\ge1\), the smallest family of length-\(n\) inputs with
+\(\OPT=1\) on which every deterministic algorithm uses \(n\) bins on
+at least one member has size \(2^{n-1}\).
+Over all fixed length-\(n\) inputs with \(\OPT=1\), the minimum
+worst-case probability that a randomized algorithm uses \(n\) bins
+is \(2^{1-n}\).
+\end{theorem}
+\begin{proof}
+\leavevmode\phantomsection\label{def:d17}Index deterministic strategies by binary words of length \(n-1\).
+Call the origin corner zero and a shape's own maximum anchor corner
+one. The labels remain distinct even if the anchors coincide. Until
+the first successful test, item \(i\), if \(i>1\), first tries to join
+item \(i-1\) in its bin using the corner whose label complements
+bit \(i-1\). On success, keep this placement and give each remaining
+item a fresh bin. Otherwise, including on the first arrival, open
+a new bin for item \(i\) at the corner specified by bit \(i\), with the
+origin used in place of a missing last bit.
+
+Fix an input with \(\OPT=1\). For every \(i<n\), items \(i,i+1\)
+fit together. By Lemma~\ref{lem:order} at most one value of bit
+\(i\) makes their opposite-corner test fail. To use \(n\) bins all
+tests must fail, so at most one word incurs this cost. Thus covering
+every word requires at least \(2^{n-1}\) inputs, and a uniform random
+word incurs full cost with probability at most \(2^{1-n}\) on each
+fixed input. For \(n=1\) the empty word incurs full cost.
+
+Conversely, Theorem~\ref{thm:fixed} with \(k=n-1\) gives a family of
+exactly that size covering every deterministic strategy. For every
+fixed random tape at least one member incurs full cost. Averaging
+over the tape, the sum of the full-cost probabilities on this family
+is at least one. At least one member therefore has probability
+at least \(2^{1-n}\).
+\end{proof}
+
+\section{Open problems}
+What precision is necessary to force a fresh bin at every arrival? In the construction the bit length of the denominators grows exponentially with $n$. Can a family of rational inputs whose dimensions have polynomial bit length force the same absolute ratio?
+
+\section*{Code and data availability}
+\par\begingroup\raggedright The source of this paper and the programs in \texttt{code/} are available at \url{https://github.com/yspennstate/online-l-shape-packing}. No data set is used. The programs test rectangle separations, the prediction rule and opposite-corner strategies on finite inputs. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.\par\endgroup
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex contributed the mathematical arguments and the first draft. Claude (Anthropic) revised the final text. The proofs have no formal certification.
+
+The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{GHK}
+Tim Gerlach, Benjamin Hennies and Linda Kleist.
+\newblock Online Packing of Orthogonal Polygons.
+\newblock In \emph{42nd International Symposium on Computational Geometry
+(SoCG 2026)}, LIPIcs 367, 52:1--52:17, 2026.
+\newblock Theorem and section numbers refer to the full version, arXiv:2603.22098v1.
+\newblock \url{https://doi.org/10.4230/LIPIcs.SoCG.2026.52}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.245\linewidth}>{\raggedright\arraybackslash}p{.505\linewidth}cc@{}}
+\toprule
+Symbol or convention & Meaning & Section & Definition\\
+\midrule
+\endhead
+$L,\ell_x,\ell_y,w_x,w_y$ & Shape, horizontal and vertical spans, and widths of the vertical and horizontal arms. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d1]{p.~\pageref*{def:d1}}}\\[4pt]
+$x,y,d_x,d_y$ & Anchor coordinates and their maximum allowed values. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d2]{p.~\pageref*{def:d2}}}\\[4pt]
+$\Alg,\Inst,\OPT$ & Online algorithm, input sequence and offline minimum bin count. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d3]{p.~\pageref*{def:d3}}}\\[4pt]
+$n$ & Number of arrivals. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d4]{p.~\pageref*{def:d4}}}\\[4pt]
+$i,j$ & Labels of shapes whose bounding boxes overlap in both open projections. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d5]{p.~\pageref*{def:d5}}}\\[4pt]
+$N,q_s,v_s,s$ & Number of indices, increasing and decreasing scales and scale index. & \hyperref[sec:s3151]{\S\ref*{sec:s3151}} & \mbox{\hyperref[def:d6]{p.~\pageref*{def:d6}}}\\[4pt]
+$a,b,t$ & Endpoints of the current interval and its midpoint. & \hyperref[sec:s3151]{\S\ref*{sec:s3151}} & \mbox{\hyperref[def:d7]{p.~\pageref*{def:d7}}}\\[4pt]
+$h$ & Number of remaining arrivals including the present item. & \hyperref[sec:s3151]{\S\ref*{sec:s3151}} & \mbox{\hyperref[def:d8]{p.~\pageref*{def:d8}}}\\[4pt]
+$a',b',t',x'$ & Interval, midpoint and horizontal coordinate of a later item. & \hyperref[sec:s3151]{\S\ref*{sec:s3151}} & \mbox{\hyperref[def:d9]{p.~\pageref*{def:d9}}}\\[4pt]
+$z,\delta$ & Final index and common offline slot width. & \hyperref[sec:s3151]{\S\ref*{sec:s3151}} & \mbox{\hyperref[def:d10]{p.~\pageref*{def:d10}}}\\[4pt]
+$k$ & Rank in the offline order starting at zero. & \hyperref[sec:s3151]{\S\ref*{sec:s3151}} & \mbox{\hyperref[def:d11]{p.~\pageref*{def:d11}}}\\[4pt]
+$r(n),B$ & Competitive factor and additive constant. & \hyperref[sec:s6041]{\S\ref*{sec:s6041}} & \mbox{\hyperref[def:d12]{p.~\pageref*{def:d12}}}\\[4pt]
+$\mathcal F_n$ & Family of inputs obtained from all paths of interval choices. & \hyperref[sec:s6941]{\S\ref*{sec:s6941}} & \mbox{\hyperref[def:d13]{p.~\pageref*{def:d13}}}\\[4pt]
+$k,m$ & Threshold and summation index in the lower tail count. & \hyperref[sec:s6941]{\S\ref*{sec:s6941}} & \mbox{\hyperref[def:d14]{p.~\pageref*{def:d14}}}\\[4pt]
+$x,q_t$ & A mark records an interval choice that prevents further use of this bin. & \hyperref[sec:s6941]{\S\ref*{sec:s6941}} & \mbox{\hyperref[def:d15]{p.~\pageref*{def:d15}}}\\[4pt]
+$c,e$ & Previous lower and upper predictions in the current bin. & \hyperref[sec:s6941]{\S\ref*{sec:s6941}} & \mbox{\hyperref[def:d16]{p.~\pageref*{def:d16}}}\\[4pt]
+$n-1$ & Length of the word of opposite-corner choices. & \hyperref[sec:s10767]{\S\ref*{sec:s10767}} & \mbox{\hyperref[def:d17]{p.~\pageref*{def:d17}}}\\[4pt]
+$K$ & Number of slots in the earlier construction. & \hyperref[sec:s6041]{\S\ref*{sec:s6041}} & \mbox{\hyperref[def:d18]{p.~\pageref*{def:d18}}}\\[4pt]
+\bottomrule
+\end{longtable}
+\end{document}
